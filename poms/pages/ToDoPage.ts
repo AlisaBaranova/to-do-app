@@ -7,7 +7,6 @@ export class ToDoPage {
     private readonly url = 'https://todo-app.tallinn-learning.ee/';
     readonly todoItems: Locator;
     readonly todoItemInput: Locator;
-    // Кнопки фильтрации обычно общие для всей страницы
     readonly clearCompletedBtn: Locator;
 
     constructor(page: Page) {
@@ -22,7 +21,7 @@ export class ToDoPage {
     }
 
     getToDoItemByText(text: string): ToDoItem {
-        // Исправлена опечатка 'test' -> 'text'
+
         return new ToDoItem(this.todoItems.filter({ hasText: text }).first());
     }
 
@@ -35,7 +34,7 @@ export class ToDoPage {
         await this.todoItemInput.fill(itemText);
         await this.todoItemInput.press('Enter');
 
-        // Ждем, пока элемент с этим текстом реально появится в DOM
+
         const newItemLocator = this.todoItems.filter({ hasText: itemText });
         await expect(newItemLocator).toBeVisible();
 
@@ -43,7 +42,7 @@ export class ToDoPage {
     }
 
     async checkToDoItemsVisible(expectedCount: number): Promise<void> {
-        // Авто-ретрай (ожидание) до совпадения количества
+
         await expect(this.todoItems).toHaveCount(expectedCount);
     }
 

@@ -17,7 +17,6 @@ export class ToDoItem {
     }
 
     async checkIsActivated(active = true): Promise<void>{
-        // Используем регулярное выражение, так как классов может быть несколько
         if (active) {
             await expect(this.container).toHaveClass(/completed/);
         } else {
@@ -26,7 +25,6 @@ export class ToDoItem {
     }
 
     async deleteItem(): Promise<void> {
-        // Кнопка удаления часто появляется только при наведении
         await this.container.hover();
         await this.removeBtn.click();
     }
