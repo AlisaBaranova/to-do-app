@@ -69,7 +69,7 @@ test('Create 2,activate card test1 - search by text, clear completed', async ({ 
   await toDoPage.checkToDoItemsVisible(1);
 });
 
-test('Create 2,activate 1 card,clear completed, filter completed', async ({ page }) => {
+test('Create 2,activate 1 card,clear completed, filters completed', async ({ page }) => {
     const toDoPage = new ToDoPage(page);
     await toDoPage.goto();
 
@@ -90,4 +90,10 @@ test('Create 2,activate 1 card,clear completed, filter completed', async ({ page
 
     await page.getByRole('link', { name: 'Completed' }).click();
     await toDoPage.checkToDoItemsVisible(0)
+
+    await page.getByRole('link', { name: 'All' }).click();
+    await toDoPage.checkToDoItemsVisible(1);
+
+    await page.getByRole('link', { name: 'Active' }).click();
+    await toDoPage.checkToDoItemsVisible(1);
 });
